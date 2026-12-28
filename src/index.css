@@ -20,7 +20,7 @@ h2{font-family:var(--ruqaa);font-weight:400;font-size:clamp(2.4rem,5.5vw,4.6rem)
 .nav nav{display:flex;gap:2rem;align-items:center;font-weight:500}
 .nav nav a{opacity:.92;transition:opacity .25s}
 .nav nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
-.nav-cta{border:1px solid rgba(244,236,220,.7);padding:.5rem 1.2rem;border-radius:999px}
+.nav-cta{border:1.5px solid rgba(244,236,220,.85);padding:.85rem 2.2rem;border-radius:999px;font-weight:700;font-size:1.05rem;line-height:1;white-space:nowrap}
 
 .hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;color:#F7F0E0;overflow:hidden}
 .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -149,7 +149,7 @@ footer{background:var(--ink);color:var(--sand);text-align:center;padding:3.5rem 
 .order-done button{margin-top:1.4rem;background:transparent;border:1px solid var(--ink);border-radius:999px;
   padding:.65rem 1.8rem;font-family:var(--plex);font-weight:600;cursor:pointer}
 
-.nav nav a{position:relative;padding:.35rem 0}
+.nav nav a:not(.nav-cta){position:relative;padding:.35rem 0}
 .nav nav a:not(.nav-cta)::after{content:"";position:absolute;inset-inline-start:0;bottom:0;height:2px;width:100%;
   background:#E9B93C;transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.22,1,.36,1)}
 .nav nav a:not(.nav-cta):hover{text-decoration:none;color:#fff}
