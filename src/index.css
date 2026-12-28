@@ -42,7 +42,7 @@ h2{font-family:var(--ruqaa);font-weight:400;font-size:clamp(2.4rem,5.5vw,4.6rem)
 .stage-card{display:flex;flex-direction:column;justify-content:center;gap:1.6rem;padding:clamp(2rem,5vw,4.5rem)}
 .card-frame{position:relative;border:2px solid var(--ink);outline:1px solid var(--ink);outline-offset:8px;
   padding:2.6rem clamp(1.6rem,4vw,3rem);background:rgba(239,230,214,.35);text-align:center}
-.card-seal{width:74px;height:74px;margin:0 auto}
+
 .card-brand{font-family:var(--ruqaa);font-size:3.2rem;line-height:1.4}
 .card-latin{font-family:var(--marc);letter-spacing:.55em;text-indent:.55em;color:var(--burg);font-size:.85rem}
 .card-rule{height:1px;background:var(--ink);margin:1.6rem 12%}
@@ -258,7 +258,7 @@ footer{background:var(--ink);color:var(--sand);text-align:center;padding:3.5rem 
 .stage-card{min-width:0}
 .ripeness-track{width:calc(100% - 64px);margin-inline:auto}
 .node-label{font-size:.95rem}
-.card-seal{object-fit:contain;margin-bottom:1rem}
+
 .card-brand{line-height:1.25;margin-top:.2rem}
 .brand img{object-fit:contain;flex:none}
 .order-done img{margin-bottom:1.6rem}

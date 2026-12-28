@@ -91,7 +91,6 @@ export default function Stages() {
 
       <div className="stage-card reveal">
         <div className="card-frame">
-          <img className="card-seal" src="media/seal.png" alt="" />
           <p className="card-brand">اِستوى</p>
           <p className="card-latin">ISTAWA</p>
           <div className="card-rule" />
