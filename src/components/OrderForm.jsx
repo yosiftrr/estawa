@@ -29,7 +29,6 @@ export default function OrderForm() {
     <section className="order reveal" id="order">
       <div className="order-layout">
         <div className="order-intro">
-          <img src="media/seal.png" alt="" />
           <p className="kicker">الطلب</p>
           <h2>جاهز لاختيار لحظتك؟</h2>
           <p>
@@ -45,7 +44,6 @@ export default function OrderForm() {
 
         {isSent ? (
           <div className="order-card order-done">
-            <img src="media/seal.png" alt="" />
             <h3>وصلنا طلبك يا {order.name || 'صديقنا'}</h3>
             <p>
               {order.box} × {order.quantity} — سنتصل بك على {order.phone} للتأكيد قبل القطاف.
