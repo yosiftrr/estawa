@@ -13,7 +13,6 @@ export default function Header() {
   return (
     <header className={isScrolled ? 'nav scrolled' : 'nav'}>
       <a className="brand" href="#top">
-        <img src="media/seal.png" alt="" />
         <span>اِستوى</span>
         <small>ISTAWA</small>
       </a>
