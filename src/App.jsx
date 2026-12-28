@@ -6,16 +6,17 @@ import { motion, AnimatePresence } from 'motion/react'
 gsap.registerPlugin(ScrollTrigger)
 
 const STAGES = [
-  { num: '٠١', name: 'كِيمري', week: '٣٠', texture: 'قاسي، أخضر، حموضة خفيفة', sweet: '٢ / ٥', pair: 'يُنتظر، لا يُؤكل بعد', img: 'media/cluster-on-tree.jpg', note: 'الحبة لسه بتتكوّن على الشمروخ. بنسجلها في البطاقة ونسيبها تكمل.' },
-  { num: '٠٢', name: 'خِلال', week: '٣١', texture: 'مقرمش، أصفر، حلاوة نظيفة', sweet: '٣ / ٥', pair: 'قهوة عربية خفيفة', img: 'media/stage-khalal-yellow.jpg', note: 'أصفر ومقرمش، حلاوته نضيفة من غير ما يلزق. للي بيحب التمر فريش.' },
-  { num: '٠٣', name: 'رُطَب', week: '٣٢', texture: 'طري، شفاف، يذوب', sweet: '٥ / ٥', pair: 'يُقدَّم باردًا، لوحده', img: 'media/stage-rutab-pile.jpg', note: 'لحظة الذروة. طري وشفاف وبيذوب، وعمره قصير فبيتقطف على الطلب.' },
-  { num: '٠٤', name: 'تَمر', week: '٣٣', texture: 'كثيف، كراميل، يدوم', sweet: '٤ / ٥', pair: 'قهوة مرة، أو حشو', img: 'media/macro-dark-dates.jpg', note: 'اكتمل النضج وجفّت الحبة على كراميلها. ده اللي بيعيش ويسافر.' },
+  { num: '٠١', name: 'كِيمري', week: '٣٠', texture: 'قاسي، أخضر، حموضة خفيفة', sweet: '٢ / ٥', pair: 'يُنتظر، لا يُؤكل بعد', img: 'media/cluster-on-tree.jpg', note: 'الحبة ما تزال تتكوّن على الشمروخ. نسجّلها في البطاقة ونتركها تُكمل نضجها.' },
+  { num: '٠٢', name: 'خِلال', week: '٣١', texture: 'مقرمش، أصفر، حلاوة نظيفة', sweet: '٣ / ٥', pair: 'قهوة عربية خفيفة', img: 'media/stage-khalal-yellow.jpg', note: 'أصفر ومقرمش، حلاوته صافية لا تلتصق. لمن يحب التمر طازجًا.' },
+  { num: '٠٣', name: 'رُطَب', week: '٣٢', texture: 'طري، شفاف، يذوب', sweet: '٥ / ٥', pair: 'يُقدَّم باردًا، لوحده', img: 'media/stage-rutab-pile.jpg', note: 'لحظة الذروة. طريٌّ شفاف يذوب، وعمره قصير، لذا يُقطف عند الطلب.' },
+  { num: '٠٤', name: 'تَمر', week: '٣٣', texture: 'كثيف، كراميل، يدوم', sweet: '٤ / ٥', pair: 'قهوة مرة، أو حشو', img: 'media/macro-dark-dates.jpg', note: 'اكتمل النضج وجفّت الحبة على كراميلها. هذا ما يدوم ويسافر.' },
 ]
 
 export default function App() {
   const [stage, setStage] = useState(2)
   const [order, setOrder] = useState({ name: '', box: 'علبة الرطب', qty: 1, city: '', phone: '' })
   const [sent, setSent] = useState(false)
+  const [openFaq, setOpenFaq] = useState(0)
   const root = useRef(null)
   const s = STAGES[stage]
 
@@ -56,11 +57,11 @@ export default function App() {
           <small>ISTAWA</small>
         </a>
         <nav>
-          <a href="#how">إزاي بنشتغل</a>
+          <a href="#how">طريقتنا</a>
           <a href="#stages">المراحل</a>
           <a href="#products">العلب</a>
           <a href="#faq">أسئلة</a>
-          <a className="nav-cta" href="#order">اطلب دلوقتي</a>
+          <a className="nav-cta" href="#order">اطلب الآن</a>
         </nav>
       </header>
 
@@ -73,10 +74,10 @@ export default function App() {
           <h1 className="hero-word">اِستوى</h1>
           <p className="hero-latin">ISTAWA</p>
           <p className="hero-tag">كل حبة في وقتها</p>
-          <p className="hero-sub">بنبيع تمر خليجي حسب مرحلة نضجه: خلال مقرمش، رطب بيذوب، أو تمر كثيف. إنت تختار اللحظة، وإحنا نقطف عليها ونوصّلها ببطاقة حصادها.</p>
+          <p className="hero-sub">تمرٌ خليجي يُقطف على مرحلة نضجه: خلالٌ مقرمش، أو رُطبٌ يذوب، أو تمرٌ كثيف. اختر لحظتك، ونقطفها لك ونوصلها ببطاقة حصادها.</p>
           <div className="hero-actions">
-            <a className="hero-cta solid" href="#products">شوف العلب واطلب</a>
-            <a className="hero-cta" href="#stages">جرّب المراحل</a>
+            <a className="hero-cta solid" href="#products">تصفّح العلب واطلب</a>
+            <a className="hero-cta" href="#stages">اكتشف المراحل</a>
           </div>
         </div>
         <p className="hero-foot">كيمري ٠١ — خلال ٠٢ — رطب ٠٣ — تمر ٠٤</p>
@@ -88,13 +89,13 @@ export default function App() {
 
       <section className="how" id="how">
         <div className="how-head reveal">
-          <p className="kicker">إزاي بنشتغل</p>
-          <h2>ثلاث خطوات، وتمرّك يوصلك في لحظته</h2>
+          <p className="kicker">طريقتنا</p>
+          <h2>ثلاث خطوات، ويصلك تمرّك في لحظته</h2>
         </div>
         <div className="how-grid">
-          <article className="how-card reveal"><span>١</span><h3>اختار المرحلة</h3><p>خلال مقرمش، رطب طري بيذوب، أو تمر كثيف يعيش معاك. كل مرحلة ليها طعم وملمس مختلف.</p></article>
-          <article className="how-card reveal"><span>٢</span><h3>نقطف على طلبك</h3><p>مش بنخزّن ونبيع من المخزن. بنمشي البستان كل أسبوع ونقطف الشمروخ لما يوصل للمرحلة اللي اخترتها.</p></article>
-          <article className="how-card reveal"><span>٣</span><h3>توصلك ببطاقتها</h3><p>كل علبة معاها بطاقة حصاد: المرحلة والصنف والمنطقة وأسبوع القطاف، وإزاي تقدّمها مع القهوة.</p></article>
+          <article className="how-card reveal"><span>١</span><h3>اختر المرحلة</h3><p>خلال مقرمش، رطب طري بيذوب، أو تمر كثيف يعيش معاك. لكل مرحلة طعمها وملمسها المختلف.</p></article>
+          <article className="how-card reveal"><span>٢</span><h3>نقطف عند طلبك</h3><p>لا نبيع من المخزن. نمشي البستان كل أسبوع، ونقطف الشمروخ حين يبلغ المرحلة التي اخترتها.</p></article>
+          <article className="how-card reveal"><span>٣</span><h3>تصلك ببطاقتها</h3><p>مع كل علبة بطاقة حصاد: المرحلة والصنف والمنطقة وأسبوع القطاف، وكيف تُقدَّم مع القهوة.</p></article>
         </div>
       </section>
 
@@ -144,8 +145,8 @@ export default function App() {
         <div className="split-photo parallax reveal"><img src="media/grove-al-ain-pathway.jpg" alt="ممر في بستان نخيل" /></div>
         <div className="split-text reveal">
           <p className="kicker">البستان</p>
-          <h2>من ممرات النخيل،<br />مش من المخزن.</h2>
-          <p>بنمشي البستان أسبوع بأسبوع، وكل شمروخ بيتلحق في لحظته. اللي لسه كيمري بيستنى، واللي وصل رطب بيتقطف في نفس اليوم.</p>
+          <h2>من ممرات النخيل،<br />لا من المخزن.</h2>
+          <p>نمضي في البستان أسبوعًا بعد أسبوع، وكل شمروخ يُدرك في لحظته. ما كان كيمري ينتظر، وما بلغ الرطب يُقطف في يومه.</p>
         </div>
       </section>
 
@@ -154,55 +155,82 @@ export default function App() {
         <div className="split-photo parallax reveal"><img src="media/dallah-dates-serving.jpg" alt="دلة قهوة وتمر" /></div>
         <div className="split-text reveal">
           <p className="kicker">الضيافة</p>
-          <h2>القهوة بتستنى<br />التمر الصح.</h2>
-          <p>الخلال المقرمش مع قهوة خفيفة، والتمر الكثيف مع مرة تقيلة، والرطب لوحده بارد. البطاقة بتقولك تقدمها إزاي.</p>
+          <h2>القهوة تنتظر<br />التمر المناسب.</h2>
+          <p>الخلال المقرمش مع قهوة خفيفة، والتمر الكثيف مع قهوة مرة، والرطب وحده باردًا. والبطاقة تخبرك كيف تقدّمها.</p>
+        </div>
+      </section>
+
+      <section className="shadow-band">
+        <video autoPlay muted loop playsInline src="media/section-wall-shadow.mp4" />
+        <div className="shadow-shade" />
+        <div className="shadow-inner reveal">
+          <p className="kicker light">ظلّ النخلة</p>
+          <blockquote>«كل حبة في وقتها»</blockquote>
+          <p>كما يتحرك ظل السعف على الجدار، تتحرك الحبة من مرحلة إلى مرحلة. نحن فقط نلتقطها في اللحظة المناسبة لك.</p>
+          <a className="hero-cta solid" href="#products">اختر علبتك الآن</a>
         </div>
       </section>
 
       <section className="products" id="products">
         <div className="how-head reveal">
           <p className="kicker">العلب</p>
-          <h2>اختار علبتك</h2>
-          <p className="lead">كل علبة ٥٠٠ جرام، ببطاقة حصاد وختم المرحلة. الدفع عند الاستلام أو بالبطاقة.</p>
+          <h2>اختر علبتك</h2>
+          <p className="lead">كل علبة ٥٠٠ غرام، ببطاقة حصاد وختم المرحلة. الدفع عند الاستلام أو بالبطاقة.</p>
         </div>
         <div className="product-grid">
           <article className="product reveal">
             <img src="media/stage-khalal-yellow.jpg" alt="خلال أصفر" />
-            <div><p className="p-num">٠٢ — خِلال</p><h3>علبة الخلال</h3><p>مقرمش وأصفر وحلاوته نظيفة. للي بيحب التمر فريش مع قهوة خفيفة.</p><p className="price">٨٩ ر.س</p><a href="#order">اطلب الخلال</a></div>
+            <div><p className="p-num">٠٢ — خِلال</p><h3>علبة الخلال</h3><p>مقرمش وأصفر، حلاوته صافية. لمن يحب التمر طازجًا مع قهوة خفيفة.</p><p className="price">٨٩ ر.س</p><a href="#order">اطلب الخلال</a></div>
           </article>
           <article className="product featured reveal">
             <img src="media/stage-rutab-pile.jpg" alt="رطب طري" />
-            <div><p className="p-num">٠٣ — رُطَب · الأكثر طلبًا</p><h3>علبة الرطب</h3><p>طري وشفاف وبيذوب. بيتقطف على الطلب ويتوصّل مبرد، ويتاكل في أيامه الأولى.</p><p className="price">١١٩ ر.س</p><a href="#order">اطلب الرطب</a></div>
+            <div><p className="p-num">٠٣ — رُطَب · الأكثر طلبًا</p><h3>علبة الرطب</h3><p>طريٌّ شفاف يذوب. يُقطف عند الطلب ويُوصَل مبرّدًا، ويُؤكل في أيامه الأولى.</p><p className="price">١١٩ ر.س</p><a href="#order">اطلب الرطب</a></div>
           </article>
           <article className="product reveal">
             <img src="media/macro-dark-dates.jpg" alt="تمر غامق" />
-            <div><p className="p-num">٠٤ — تَمر</p><h3>علبة التمر</h3><p>كثيف وكراميل وبيعيش معاك. للقهوة المرة والحشو والضيافة اليومية.</p><p className="price">٧٩ ر.س</p><a href="#order">اطلب التمر</a></div>
+            <div><p className="p-num">٠٤ — تَمر</p><h3>علبة التمر</h3><p>كثيفٌ كراميلي يدوم معك. للقهوة المرة والحشو والضيافة اليومية.</p><p className="price">٧٩ ر.س</p><a href="#order">اطلب التمر</a></div>
           </article>
           <article className="product reveal">
             <img src="media/market-woven-baskets.jpg" alt="سلال تمر" />
-            <div><p className="p-num">٠١–٠٤ — المجموعة</p><h3>علبة المراحل الأربع</h3><p>أربع علب صغيرة، كل مرحلة ببطاقتها. أحلى هدية للي بيحب يكتشف الفرق بنفسه.</p><p className="price">٢٤٩ ر.س</p><a href="#order">اطلب المجموعة</a></div>
+            <div><p className="p-num">٠١–٠٤ — المجموعة</p><h3>علبة المراحل الأربع</h3><p>أربع علب صغيرة، لكل مرحلة بطاقتها. أجمل هدية لمن يحب أن يكتشف الفرق بنفسه.</p><p className="price">٢٤٩ ر.س</p><a href="#order">اطلب المجموعة</a></div>
           </article>
         </div>
       </section>
 
       <section className="faq" id="faq">
-        <div className="how-head reveal"><p className="kicker">أسئلة بتتسأل</p><h2>قبل ما تطلب</h2></div>
+        <div className="how-head reveal"><p className="kicker">أسئلة شائعة</p><h2>قبل أن تطلب</h2></div>
         <div className="faq-list reveal">
-          <details><summary>إيه الفرق بين الخلال والرطب والتمر؟</summary><p>دي مراحل نضج نفس الحبة: الخلال أصفر ومقرمش، الرطب طري وبيذوب وحلاوته أعلى، والتمر جفّ وبقى كثيف وبيعيش أطول.</p></details>
-          <details><summary>الرطب بيعيش قد إيه؟</summary><p>الرطب عمره قصير، فبنقطفه على الطلب ونوصّله مبرد. خزّنه في التلاجة وكُله في أول أيام.</p></details>
-          <details><summary>التوصيل والدفع إزاي؟</summary><p>بنوصّل لباب البيت، والدفع عند الاستلام أو بالبطاقة. علبة الرطب بتتوصّل مبردة.</p></details>
-          <details><summary>ينفع أهدي علبة المراحل؟</summary><p>أيوه، دي معمولة للإهداء أصلًا: أربع مراحل، كل واحدة ببطاقة حصادها وختمها.</p></details>
+          {[
+            ['ما الفرق بين الخلال والرطب والتمر؟','هي مراحل نضج الحبة نفسها: الخلال أصفر ومقرمش، والرطب طريٌّ يذوب وحلاوته أعلى، والتمر جفّ فصار كثيفًا يدوم أطول.'],
+            ['كم يدوم الرطب؟','عمر الرطب قصير، لذا نقطفه عند الطلب ونوصله مبرّدًا. احفظه في الثلاجة وكُله في أيامه الأولى.'],
+            ['كيف التوصيل والدفع؟','نوصل إلى باب منزلك، والدفع عند الاستلام أو بالبطاقة. وعلبة الرطب تُوصَل مبرّدة.'],
+            ['هل تصلح علبة المراحل للإهداء؟','نعم، صُنعت للإهداء أصلًا: أربع مراحل، لكلٍّ منها بطاقة حصادها وختمها.'],
+          ].map(([q,a],i)=>(
+            <div className={'faq-item'+(openFaq===i?' open':'')} key={q}>
+              <button onClick={()=>setOpenFaq(openFaq===i?-1:i)} aria-expanded={openFaq===i}>
+                <span>{q}</span><i>{openFaq===i?'−':'+'}</i>
+              </button>
+              <AnimatePresence initial={false}>
+                {openFaq===i && (
+                  <motion.div initial={{height:0,opacity:0}} animate={{height:'auto',opacity:1}} exit={{height:0,opacity:0}}
+                    transition={{duration:0.45,ease:[0.22,1,0.36,1]}} style={{overflow:'hidden'}}>
+                    <p>{a}</p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          ))}
         </div>
       </section>
 
       <section className="order reveal" id="order">
         <img src="media/seal.png" alt="" />
-        <h2>جاهز تختار لحظتك؟</h2>
-        <p>املأ الطلب وهنأكده معاك قبل القطاف. الدفع عند الاستلام أو بالبطاقة.</p>
+        <h2>جاهز لاختيار لحظتك؟</h2>
+        <p>املأ الطلب وسنؤكده معك قبل القطاف. الدفع عند الاستلام أو بالبطاقة.</p>
         {sent ? (
           <div className="order-done">
             <h3>وصلنا طلبك يا {order.name || 'صديقنا'}</h3>
-            <p>{order.box} × {order.qty} — هنكلمك على {order.phone} للتأكيد قبل ما نقطف.</p>
+            <p>{order.box} × {order.qty} — سنتصل بك على {order.phone} للتأكيد قبل القطاف.</p>
             <button onClick={() => setSent(false)}>طلب جديد</button>
           </div>
         ) : (
@@ -217,7 +245,7 @@ export default function App() {
             <label>الكمية<input type="number" min="1" max="20" value={order.qty} onChange={(e) => setOrder({ ...order, qty: e.target.value })} /></label>
             <label>المدينة<input required value={order.city} onChange={(e) => setOrder({ ...order, city: e.target.value })} placeholder="الرياض، جدة، الدمام…" /></label>
             <label>رقم الجوال<input required inputMode="tel" value={order.phone} onChange={(e) => setOrder({ ...order, phone: e.target.value })} placeholder="05xxxxxxxx" /></label>
-            <button className="order-cta" type="submit">أكّد الطلب</button>
+            <button className="order-cta" type="submit">تأكيد الطلب</button>
           </form>
         )}
       </section>
