@@ -204,3 +204,6 @@ footer{background:var(--ink);color:var(--sand);text-align:center;padding:3.5rem 
   border:2px solid #F7F0E0;outline:2px solid var(--burg);outline-offset:3px;
   box-shadow:0 14px 30px rgba(78,31,31,.4)}
 .track-hint{text-align:center;margin-top:.4rem;font-weight:300;opacity:.65;font-size:.95rem}
+.order-form{width:min(640px,100%)}
+.order-form label{min-width:0}
+.order-form input,.order-form select{width:100%;min-width:0}
