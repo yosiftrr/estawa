@@ -255,3 +255,6 @@ footer{background:var(--ink);color:var(--sand);text-align:center;padding:3.5rem 
 .box-option{width:100%;justify-self:stretch}
 .ticket-stamp{inset-inline-end:auto;inset-inline-start:10px;top:10px;transform:rotate(-14deg);width:38px;height:38px;font-size:1.05rem}
 @keyframes stamp-in{from{transform:rotate(-14deg) scale(2.2);opacity:0}to{transform:rotate(-14deg) scale(1);opacity:.85}}
+.stage-card{min-width:0}
+.ripeness-track{width:calc(100% - 64px);margin-inline:auto}
+.node-label{font-size:.95rem}
