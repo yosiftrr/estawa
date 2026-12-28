@@ -47,13 +47,14 @@ function RipenessTrack({ stage, onPick }) {
           </button>
         ))}
         <motion.div
-          className="track-knob"
+          className="track-seal"
           animate={{ insetInlineStart: `${(stage / 3) * 100}%` }}
           transition={{ type: 'spring', stiffness: 90, damping: 16 }}
         >
+          اِ
         </motion.div>
       </div>
-      <p className="track-hint">اسحب على خط النضج، أو اضغط أي مرحلة</p>
+      <p className="track-hint">اسحب الختم على خط النضج، أو اضغط أي مرحلة</p>
     </>
   )
 }
