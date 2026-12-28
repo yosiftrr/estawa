@@ -1,10 +1,10 @@
 import { useState } from 'react'
 
 const boxes = [
-  { name: 'علبة الخلال', price: 89 },
-  { name: 'علبة الرطب', price: 119 },
-  { name: 'علبة التمر', price: 79 },
-  { name: 'علبة المراحل الأربع', price: 249 },
+  { name: 'علبة الخلال', price: 89, stage: '٠٢', note: 'مقرمش وأصفر' },
+  { name: 'علبة الرطب', price: 119, stage: '٠٣', note: 'طري ويذوب' },
+  { name: 'علبة التمر', price: 79, stage: '٠٤', note: 'كثيف ويدوم' },
+  { name: 'علبة المراحل الأربع', price: 249, stage: '٠١–٠٤', note: 'رحلة الحبة كاملة' },
 ]
 
 export default function OrderForm() {
@@ -75,8 +75,13 @@ export default function OrderForm() {
                     className={order.box === box.name ? 'box-option on' : 'box-option'}
                     onClick={() => setOrder((previous) => ({ ...previous, box: box.name }))}
                   >
-                    <span>{box.name}</span>
+                    <span className="ticket-stage">{box.stage}</span>
+                    <span className="ticket-body">
+                      <span className="ticket-name">{box.name}</span>
+                      <small>{box.note}</small>
+                    </span>
                     <strong>{box.price} ر.س</strong>
+                    {order.box === box.name && <span className="ticket-stamp">اِ</span>}
                   </button>
                 ))}
               </div>
