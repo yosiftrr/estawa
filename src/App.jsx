@@ -17,6 +17,12 @@ export default function App() {
   const [order, setOrder] = useState({ name: '', box: 'علبة الرطب', qty: 1, city: '', phone: '' })
   const [sent, setSent] = useState(false)
   const [openFaq, setOpenFaq] = useState(0)
+  const trackRef = useRef(null)
+  const pickFromTrack = (e) => {
+    const r = trackRef.current.getBoundingClientRect()
+    const ratio = 1 - (e.clientX - r.left) / r.width
+    setStage(Math.max(0, Math.min(3, Math.round(ratio * 3))))
+  }
   const root = useRef(null)
   const s = STAGES[stage]
 
@@ -136,8 +142,23 @@ export default function App() {
               </button>
             ))}
           </div>
-          <input className="stage-range" type="range" min="0" max="3" step="1" value={stage}
-            aria-label="حرّك لاختيار مرحلة النضج" onChange={(e) => setStage(Number(e.target.value))} />
+          <div className="ripeness-track" ref={trackRef}
+            onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); pickFromTrack(e) }}
+            onPointerMove={(e) => { if (e.buttons) pickFromTrack(e) }}>
+            <div className="track-line" />
+            <motion.div className="track-fill" animate={{ width: `${(stage / 3) * 100}%` }}
+              transition={{ type: 'spring', stiffness: 90, damping: 18 }} />
+            {STAGES.map((st, i) => (
+              <button key={st.num} className={'track-node' + (i === stage ? ' active' : '') + (i < stage ? ' done' : '')}
+                style={{ insetInlineStart: `${(i / 3) * 100}%` }} onClick={() => setStage(i)} aria-label={st.name}>
+                <span className="node-dot" />
+                <span className="node-label">{st.name}</span>
+              </button>
+            ))}
+            <motion.div className="track-seal" animate={{ insetInlineStart: `${(stage / 3) * 100}%` }}
+              transition={{ type: 'spring', stiffness: 90, damping: 16 }}>اِ</motion.div>
+          </div>
+          <p className="track-hint">اسحب الختم على خط النضج، أو اضغط أي مرحلة</p>
         </div>
       </section>
 
