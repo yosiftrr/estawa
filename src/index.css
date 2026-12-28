@@ -19,7 +19,8 @@ h2{font-family:var(--ruqaa);font-weight:400;font-size:clamp(2.4rem,5.5vw,4.6rem)
 .brand small{font-family:var(--marc);font-size:.65rem;letter-spacing:.45em;margin-top:.5rem}
 .nav nav{display:flex;gap:2rem;align-items:center;font-weight:500}
 .nav nav a{opacity:.92;transition:opacity .25s}
-.nav nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
+.nav nav a:hover{opacity:1}
+.nav-cta:hover{text-decoration:none}
 .nav-cta{border:1.5px solid rgba(244,236,220,.85);padding:.85rem 2.2rem;border-radius:999px;font-weight:700;font-size:1.05rem;line-height:1;white-space:nowrap}
 
 .hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;color:#F7F0E0;overflow:hidden}
