@@ -264,3 +264,6 @@ footer{background:var(--ink);color:var(--sand);text-align:center;padding:3.5rem 
 .order-done img{margin-bottom:1.6rem}
 .ripeness-track{position:relative;height:96px;margin-top:1.2rem;cursor:grab;touch-action:none;user-select:none}
 .ripeness-track:active{cursor:grabbing}
+.nav.scrolled nav a:not(.nav-cta){color:var(--burg);font-weight:700}
+.nav.scrolled nav a:not(.nav-cta)::after{background:var(--burg)}
+.nav.scrolled nav a:not(.nav-cta):hover{color:var(--ink)}
