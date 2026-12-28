@@ -244,3 +244,10 @@ footer{background:var(--ink);color:var(--sand);text-align:center;padding:3.5rem 
   font-family:var(--ruqaa);font-size:1.25rem;padding-bottom:.3rem;opacity:.85;
   transform:translateY(-50%) rotate(-14deg);animation:stamp-in .45s cubic-bezier(.22,1.6,.36,1)}
 @keyframes stamp-in{from{transform:translateY(-50%) rotate(-14deg) scale(2.2);opacity:0}to{transform:translateY(-50%) rotate(-14deg) scale(1);opacity:.85}}
+.nav{transition:background .45s,color .45s,box-shadow .45s,padding .45s}
+.nav.scrolled{background:rgba(239,230,214,.88);backdrop-filter:blur(14px);color:var(--ink);
+  box-shadow:0 10px 34px rgba(51,36,27,.14);padding-block:.65rem}
+.nav.scrolled .brand img{filter:none}
+.nav.scrolled nav a:not(.nav-cta):hover{color:var(--burg)}
+.nav.scrolled .nav-cta{border-color:var(--burg);color:var(--burg)}
+.nav.scrolled .nav-cta:hover{color:#F7F0E0}
