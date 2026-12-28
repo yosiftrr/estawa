@@ -194,3 +194,26 @@ footer{background:var(--ink);color:var(--sand);text-align:center;padding:3.5rem 
   .order-form{grid-template-columns:1fr 1fr}
   .order-form label:first-child,.order-form label:nth-child(2),.order-form .order-cta{grid-column:1/-1}
 }
+
+/* creative ripeness timeline */
+.ripeness-track{position:relative;height:96px;margin:2.6rem .6rem 0;cursor:grab;touch-action:none;user-select:none}
+.ripeness-track:active{cursor:grabbing}
+.track-line{position:absolute;top:34px;inset-inline:0;height:6px;border-radius:99px;
+  background:linear-gradient(270deg,#7D9B4E,#E9B93C 36%,#C97A26 68%,#5D3418);opacity:.28}
+.track-fill{position:absolute;top:34px;inset-inline-start:0;height:6px;border-radius:99px;
+  background:linear-gradient(270deg,#7D9B4E,#E9B93C 36%,#C97A26 68%,#5D3418);
+  box-shadow:0 4px 18px rgba(201,122,38,.45)}
+.track-node{position:absolute;top:34px;transform:translate(50%,-50%);background:none;border:0;cursor:pointer;
+  font-family:var(--plex);display:grid;justify-items:center;gap:.55rem;padding:0}
+.node-dot{width:18px;height:18px;border-radius:50%;background:#FBF6EA;border:3px solid var(--ink);
+  transition:transform .35s,background .35s;position:relative;z-index:2}
+.track-node.done .node-dot{background:var(--burg);border-color:var(--burg)}
+.track-node:hover .node-dot{transform:scale(1.35)}
+.node-label{position:absolute;top:26px;font-weight:600;font-size:1rem;color:rgba(51,36,27,.55);white-space:nowrap;transition:color .3s,transform .3s}
+.track-node.active .node-label{color:var(--burg);transform:scale(1.12)}
+.track-seal{position:absolute;top:34px;transform:translate(50%,-50%);width:58px;height:58px;border-radius:50%;
+  background:var(--burg);color:#F7F0E0;display:grid;place-items:center;z-index:3;pointer-events:none;
+  font-family:var(--ruqaa);font-size:1.7rem;line-height:1;padding-bottom:.35rem;
+  border:2px solid #F7F0E0;outline:2px solid var(--burg);outline-offset:3px;
+  box-shadow:0 14px 30px rgba(78,31,31,.4)}
+.track-hint{text-align:center;margin-top:.4rem;font-weight:300;opacity:.65;font-size:.95rem}
