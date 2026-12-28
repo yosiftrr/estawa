@@ -1,10 +1,11 @@
 export default function Hero() {
+  const isPhone = typeof window !== 'undefined'
+    && (window.matchMedia('(max-width: 1024px)').matches || (window.matchMedia('(pointer: coarse)').matches && window.matchMedia('(max-width: 1366px)').matches))
   return (
     <section className="hero" id="top">
-      <video className="hero-video desktop" autoPlay muted loop playsInline
-        poster="media/hero-desktop-poster.jpg" src="media/hero-desktop-web.mp4" />
-      <video className="hero-video mobile" autoPlay muted loop playsInline
-        poster="media/hero-desktop-poster.jpg" src="media/hero-mobile-web.mp4" />
+      <video className="hero-video" autoPlay muted loop playsInline
+        preload="auto" poster="media/hero-desktop-poster.jpg"
+        src={isPhone ? 'media/hero-mobile-web.mp4' : 'media/hero-desktop-web.mp4'} />
       <div className="hero-shade" />
       <div className="hero-inner">
         <p className="hero-kicker">تمر خليجي · يُقطف حسب مرحلة النضج</p>

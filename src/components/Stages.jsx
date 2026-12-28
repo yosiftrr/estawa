@@ -81,6 +81,8 @@ export default function Stages() {
             key={current.image}
             src={current.image}
             alt={current.name}
+            decoding="async"
+            loading={typeof window !== 'undefined' && (window.matchMedia('(max-width: 1024px)').matches || (window.matchMedia('(pointer: coarse)').matches && window.matchMedia('(max-width: 1366px)').matches)) ? 'lazy' : undefined}
             initial={{ opacity: 0, scale: 1.06 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}

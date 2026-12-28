@@ -1,8 +1,13 @@
+import { useEffect, useRef } from 'react'
+
+const isPhone = () => typeof window !== 'undefined'
+  && (window.matchMedia('(max-width: 1024px)').matches || (window.matchMedia('(pointer: coarse)').matches && window.matchMedia('(max-width: 1366px)').matches))
+
 function Split({ id, reverse, image, imageAlt, kicker, title, text }) {
   return (
     <section className={reverse ? 'split reverse' : 'split'} id={id}>
       <div className="split-photo parallax reveal">
-        <img src={image} alt={imageAlt} />
+        <img src={image} alt={imageAlt} loading={isPhone() ? 'lazy' : undefined} decoding="async" />
       </div>
       <div className="split-text reveal">
         <p className="kicker">{kicker}</p>
@@ -14,6 +19,18 @@ function Split({ id, reverse, image, imageAlt, kicker, title, text }) {
 }
 
 export default function Story() {
+  const shadowRef = useRef(null)
+  useEffect(() => {
+    const v = shadowRef.current
+    if (!v) return
+    if (!isPhone()) { v.play().catch(() => {}); return }
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) v.play().catch(() => {})
+      else v.pause()
+    }, { rootMargin: '200px' })
+    io.observe(v)
+    return () => io.disconnect()
+  }, [])
   return (
     <>
       <Split
@@ -34,7 +51,7 @@ export default function Story() {
         text="الخلال المقرمش مع قهوة خفيفة، والتمر الكثيف مع قهوة مرة، والرطب وحده باردًا. والبطاقة تخبرك كيف تقدّمها."
       />
       <section className="shadow-band">
-        <video autoPlay muted loop playsInline src="media/section-wall-shadow.mp4" />
+        <video ref={shadowRef} muted loop playsInline preload={isPhone() ? 'none' : 'auto'} src="media/section-wall-shadow.mp4" />
         <div className="shadow-shade" />
         <div className="shadow-inner reveal">
           <p className="kicker light">ظلّ النخلة</p>
