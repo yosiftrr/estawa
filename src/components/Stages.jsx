@@ -114,6 +114,9 @@ export default function Stages() {
           <p className="card-note">{current.note}</p>
         </div>
 
+
+        <RipenessTrack stage={stage} onPick={setStage} />
+
         <div className="stage-picker" role="tablist" aria-label="مراحل النضج">
           {stages.map((item, index) => (
             <button
@@ -128,8 +131,6 @@ export default function Stages() {
             </button>
           ))}
         </div>
-
-        <RipenessTrack stage={stage} onPick={setStage} />
       </div>
     </section>
   )
