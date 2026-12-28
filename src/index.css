@@ -262,3 +262,5 @@ footer{background:var(--ink);color:var(--sand);text-align:center;padding:3.5rem 
 .card-brand{line-height:1.25;margin-top:.2rem}
 .brand img{object-fit:contain;flex:none}
 .order-done img{margin-bottom:1.6rem}
+.ripeness-track{position:relative;height:96px;margin-top:1.2rem;cursor:grab;touch-action:none;user-select:none}
+.ripeness-track:active{cursor:grabbing}
