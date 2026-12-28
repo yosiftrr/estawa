@@ -36,9 +36,6 @@ h2{font-family:var(--ruqaa);font-weight:400;font-size:clamp(2.4rem,5.5vw,4.6rem)
 .hero-cta:hover{background:#F7F0E0;color:var(--ink);transform:translateY(-2px)}
 .hero-foot{position:absolute;z-index:2;bottom:1.6rem;inset-inline:0;font-weight:300;letter-spacing:.05em;opacity:.9}
 
-.intro{padding:clamp(5rem,12vw,9rem) clamp(1.5rem,8vw,8rem);max-width:1100px}
-.intro .lead{margin-top:1.6rem}
-
 .stages{display:grid;grid-template-columns:1.05fr .95fr;min-height:100svh;background:var(--sand)}
 .stage-photo{position:relative;overflow:hidden;min-height:60svh}
 .stage-photo img{position:absolute;inset:0;width:100%;height:112%;object-fit:cover}
@@ -62,7 +59,6 @@ h2{font-family:var(--ruqaa);font-weight:400;font-size:clamp(2.4rem,5.5vw,4.6rem)
 .stage-picker button:hover{border-color:var(--ink);transform:translateY(-2px)}
 .stage-picker button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .stage-picker button.on span{color:var(--sand)}
-.stage-range{width:100%;accent-color:var(--burg);height:28px;cursor:pointer}
 
 .split{display:grid;grid-template-columns:1fr 1fr;min-height:92svh;align-items:stretch}
 .split-photo{overflow:hidden;min-height:55svh}
@@ -75,11 +71,6 @@ h2{font-family:var(--ruqaa);font-weight:400;font-size:clamp(2.4rem,5.5vw,4.6rem)
 .shadow-band video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .shadow-shade{position:absolute;inset:0;background:rgba(51,36,27,.38)}
 .shadow-band blockquote{position:relative;z-index:2;font-family:var(--ruqaa);font-size:clamp(2.6rem,7vw,5.5rem);text-shadow:0 8px 40px rgba(0,0,0,.4)}
-
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
-.gallery figure{overflow:hidden;height:62svh}
-.gallery img{width:100%;height:112%;object-fit:cover;transition:transform .8s cubic-bezier(.22,1,.36,1)}
-.gallery figure:hover img{transform:scale(1.04)}
 
 .order{text-align:center;padding:clamp(5rem,11vw,8.5rem) 1.5rem;background:var(--sand)}
 .order img{width:96px;height:96px;margin:0 auto 1.2rem}
@@ -100,8 +91,6 @@ footer{background:var(--ink);color:var(--sand);text-align:center;padding:3.5rem 
   .stages,.split{grid-template-columns:1fr}
   .split.reverse .split-photo{order:0}
   .stage-photo{min-height:52svh}
-  .gallery{grid-template-columns:1fr}
-  .gallery figure{height:48svh}
   .stage-picker{grid-template-columns:repeat(4,1fr)}
   .stage-picker button{font-size:.95rem}
 }
@@ -109,7 +98,6 @@ footer{background:var(--ink);color:var(--sand);text-align:center;padding:3.5rem 
   html{scroll-behavior:auto}
 }
 
-/* v2 — clarity pass */
 .hero-sub{max-width:44rem;margin:1.2rem auto 0;font-size:clamp(1.05rem,2vw,1.3rem);line-height:2;font-weight:300}
 .hero-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:2.2rem}
 .hero-actions .hero-cta{margin-top:0}
@@ -160,7 +148,6 @@ footer{background:var(--ink);color:var(--sand);text-align:center;padding:3.5rem 
 .order-done button{margin-top:1.4rem;background:transparent;border:1px solid var(--ink);border-radius:999px;
   padding:.65rem 1.8rem;font-family:var(--plex);font-weight:600;cursor:pointer}
 
-/* v3 — nav animation, faq accordion, order card, shadow band */
 .nav nav a{position:relative;padding:.35rem 0}
 .nav nav a:not(.nav-cta)::after{content:"";position:absolute;inset-inline-start:0;bottom:0;height:2px;width:100%;
   background:#E9B93C;transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.22,1,.36,1)}
@@ -195,7 +182,6 @@ footer{background:var(--ink);color:var(--sand);text-align:center;padding:3.5rem 
   .order-form label:first-child,.order-form label:nth-child(2),.order-form .order-cta{grid-column:1/-1}
 }
 
-/* creative ripeness timeline */
 .ripeness-track{position:relative;height:96px;margin:2.6rem .6rem 0;cursor:grab;touch-action:none;user-select:none}
 .ripeness-track:active{cursor:grabbing}
 .track-line{position:absolute;top:34px;inset-inline:0;height:6px;border-radius:99px;
