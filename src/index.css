@@ -172,11 +172,9 @@ footer{background:var(--ink);color:var(--sand);text-align:center;padding:3.5rem 
 .track-node:hover .node-dot{transform:scale(1.35)}
 .node-label{position:absolute;top:26px;font-weight:600;font-size:1rem;color:rgba(51,36,27,.55);white-space:nowrap;transition:color .3s,transform .3s}
 .track-node.active .node-label{color:var(--burg);transform:scale(1.12)}
-.track-seal{position:absolute;top:34px;transform:translate(50%,-50%);width:58px;height:58px;border-radius:50%;
-  background:var(--burg);color:#F7F0E0;display:grid;place-items:center;z-index:3;pointer-events:none;
-  font-family:var(--ruqaa);font-size:1.7rem;line-height:1;padding-bottom:.35rem;
-  border:2px solid #F7F0E0;outline:2px solid var(--burg);outline-offset:3px;
-  box-shadow:0 14px 30px rgba(78,31,31,.4)}
+.track-knob{position:absolute;top:34px;transform:translate(50%,-50%);width:34px;height:34px;border-radius:50%;
+  background:var(--burg);z-index:3;pointer-events:none;border:4px solid #F7F0E0;
+  box-shadow:0 10px 24px rgba(78,31,31,.4)}
 .track-hint{text-align:center;margin-top:.4rem;font-weight:300;opacity:.65;font-size:.95rem}
 .order{background:linear-gradient(180deg,var(--sand),#C9B28C);padding:clamp(4.5rem,9vw,7.5rem) clamp(1.5rem,7vw,7rem)}
 .order-layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(2.5rem,6vw,5.5rem);align-items:center}
@@ -232,11 +230,8 @@ footer{background:var(--ink);color:var(--sand);text-align:center;padding:3.5rem 
 .ticket-name{font-weight:700;font-size:1.02rem}
 .ticket-body small{font-weight:300;opacity:.75}
 .box-option strong{color:var(--burg);white-space:nowrap;font-size:1.02rem}
-.ticket-stamp{position:absolute;inset-inline-end:52px;top:50%;width:44px;height:44px;border-radius:50%;
-  border:2px solid var(--burg);color:var(--burg);display:grid;place-items:center;
-  font-family:var(--ruqaa);font-size:1.25rem;padding-bottom:.3rem;opacity:.85;
-  transform:translateY(-50%) rotate(-14deg);animation:stamp-in .45s cubic-bezier(.22,1.6,.36,1)}
-@keyframes stamp-in{from{transform:translateY(-50%) rotate(-14deg) scale(2.2);opacity:0}to{transform:translateY(-50%) rotate(-14deg) scale(1);opacity:.85}}
+
+}
 .nav{transition:background .45s,color .45s,box-shadow .45s,padding .45s}
 .nav.scrolled{background:rgba(239,230,214,.88);backdrop-filter:blur(14px);color:var(--ink);
   box-shadow:0 10px 34px rgba(51,36,27,.14);padding-block:.65rem}
@@ -246,8 +241,8 @@ footer{background:var(--ink);color:var(--sand);text-align:center;padding:3.5rem 
 .nav.scrolled .nav-cta:hover{color:#F7F0E0}
 .box-options{width:100%}
 .box-option{width:100%;justify-self:stretch}
-.ticket-stamp{inset-inline-end:auto;inset-inline-start:10px;top:10px;transform:rotate(-14deg);width:38px;height:38px;font-size:1.05rem}
-@keyframes stamp-in{from{transform:rotate(-14deg) scale(2.2);opacity:0}to{transform:rotate(-14deg) scale(1);opacity:.85}}
+
+}
 .stage-card{min-width:0}
 .ripeness-track{width:calc(100% - 64px);margin-inline:auto}
 .node-label{font-size:.95rem}

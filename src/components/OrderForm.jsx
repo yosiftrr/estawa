@@ -79,7 +79,6 @@ export default function OrderForm() {
                       <small>{box.note}</small>
                     </span>
                     <strong>{box.price} ر.س</strong>
-                    {order.box === box.name && <span className="ticket-stamp">اِ</span>}
                   </button>
                 ))}
               </div>
