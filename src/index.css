@@ -139,10 +139,10 @@ footer{background:var(--ink);color:var(--sand);text-align:center;padding:3.5rem 
   background:var(--burg);transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.22,1,.36,1)}
 .nav nav a:not(.nav-cta):hover{text-decoration:none;color:#fff}
 .nav nav a:not(.nav-cta):hover::after{transform:scaleX(1)}
-.nav-cta{position:relative;overflow:hidden;transition:color .4s,border-color .4s,transform .3s;z-index:1}
+.nav-cta{position:relative;overflow:hidden;transition:color .4s,border-color .4s;z-index:1}
 .nav-cta::before{content:"";position:absolute;inset:0;background:var(--burg);z-index:-1;
   transform:translateY(101%);transition:transform .45s cubic-bezier(.22,1,.36,1)}
-.nav-cta:hover{color:#F7F0E0;border-color:var(--burg);transform:translateY(-1px)}
+.nav-cta:hover{color:#F7F0E0;border-color:var(--burg)}
 .nav-cta:hover::before{transform:translateY(0)}
 .faq-item{background:#FBF6EA;border:1px solid rgba(51,36,27,.16);border-radius:16px;overflow:hidden;transition:border-color .3s}
 .faq-item.open{border-color:var(--burg)}
